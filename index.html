@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Waste Management AI helps you find a better next move for everyday items.">
+  <title>Waste Management AI | SortSmart AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SortSmart AI home">
+      <span class="brand-mark" aria-hidden="true">↻</span>
+      <span>SortSmart <b>AI</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#scanner">Scan an item</a>
+      <a href="#partners">Find a partner</a>
+      <a href="#second-life">Second life</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <a class="button button-small" href="#scanner">Try the scanner <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A field guide for less waste</p>
+        <h1>Give everyday things a better <em>next move.</em></h1>
+        <p class="hero-text">A simple, browser-based guide for making more responsible choices. Scan an object, learn a possible next step, and check what your city actually accepts.</p>
+        <div class="hero-actions">
+          <a class="button" href="#scanner">Start a scan <span aria-hidden="true">↓</span></a>
+          <span class="sdg-note"><strong>SDG 12</strong> Responsible consumption &amp; production</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a sorted bottle, leaf, and shirt">
+        <div class="art-label label-one">LOOK<br><b>AGAIN</b></div>
+        <div class="art-sun"></div>
+        <div class="art-paper paper-back"></div>
+        <div class="art-paper paper-front"><span>WASTE<br><strong>LESS</strong></span></div>
+        <div class="art-bottle">♻</div>
+        <div class="art-leaf">⌁</div>
+        <div class="art-shirt">⌂</div>
+        <p class="art-caption">Small choices<br>add up.</p>
+      </div>
+    </section>
+
+    <section class="scanner-section section-wrap" id="scanner">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> 01 / Scan desk</p>
+        <h2>What is it made for?</h2>
+        <p>Upload a clear photo of one everyday item. The in-browser model looks at its shape and appearance, then offers a starting point.</p>
+      </div>
+      <div class="scanner-grid">
+        <div class="upload-panel">
+          <div class="upload-topline"><span class="status-dot" id="modelDot"></span><span id="modelStatus">Loading the visual guide...</span></div>
+          <label class="upload-drop" for="imageUpload">
+            <div class="upload-icon" aria-hidden="true">＋</div>
+            <strong id="uploadTitle">Add a photo</strong>
+            <span id="uploadHint">JPG, PNG, or WEBP · one item works best</span>
+            <span class="button upload-button" id="uploadButton">Choose image <span aria-hidden="true">↗</span></span>
+            <input type="file" id="imageUpload" accept="image/*" disabled>
+          </label>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="imagePreview" alt="Uploaded item preview">
+            <button class="text-button" id="clearImage" type="button">Remove photo</button>
+          </div>
+          <p class="privacy-note">Your photo stays in this browser tab. It is not uploaded to a server.</p>
+        </div>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-header"><span class="result-kicker" id="resultKicker">Your field note</span><span class="result-badge" id="resultBadge">Waiting</span></div>
+          <div class="result-main" id="resultMain">
+            <div class="result-symbol" id="resultSymbol">✦</div>
+            <h3 id="resultTitle">Ready when you are.</h3>
+            <p id="resultText">Choose an image to get a visual suggestion. This is guidance, not a city rulebook.</p>
+          </div>
+          <div class="confidence-row"><span>Model confidence</span><strong id="confidenceValue">—</strong></div>
+          <div class="confidence-track"><span id="confidenceBar"></span></div>
+          <div class="steps" id="stepsList">
+            <div class="step"><span>01</span><p><b>Clean it</b> Empty, rinse, or wipe it when practical.</p></div>
+            <div class="step"><span>02</span><p><b>Check it</b> Look up your local program before sorting.</p></div>
+            <div class="step"><span>03</span><p><b>Choose it</b> Follow the option your city accepts.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-strip">
+        <div><span class="demo-label">Try a demo</span><p>These examples show prepared guidance. They are <b>not live AI results.</b></p></div>
+        <div class="demo-buttons" role="group" aria-label="Demonstration examples">
+          <button type="button" class="demo-button" data-demo="bottle">Clean plastic bottle <span>↗</span></button>
+          <button type="button" class="demo-button" data-demo="banana">Banana peel <span>↗</span></button>
+          <button type="button" class="demo-button" data-demo="shirt">Old shirt <span>↗</span></button>
+        </div>
+      </div>
+      <p class="safety-callout"><span aria-hidden="true">!</span><b>Always check locally.</b> Recycling, compost, and disposal rules vary by city, building, and collection day. When unsure, pause before you toss.</p>
+    </section>
+
+    <section class="partners-section section-wrap" id="partners">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow"><span></span> 02 / Local directory</p><h2>Good next moves<br>around Seattle.</h2></div>
+        <p>Start with these official and community partners in Seattle, Washington. Confirm current hours and acceptance rules before making a trip.</p>
+      </div>
+      <div class="filter-row" id="filterRow" role="group" aria-label="Filter partners"></div>
+      <div class="partner-grid" id="partnerGrid"></div>
+    </section>
+
+    <section class="principles-section section-wrap" id="second-life">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow"><span></span> 03 / Second life</p><h2>Not everything belongs in a bin.</h2></div>
+        <p>Pause before throwing an item away. A clean, usable object may deserve a refill, repair, swap, donation, or community drop-off.</p>
+      </div>
+      <div class="principle-grid">
+        <article class="principle-card principle-recycle"><span class="plate-number">01 · RECYCLE</span><div class="plate-shape">♻</div><h3>Keep streams clean.</h3><p>Simple prep steps help avoid putting contaminated materials into recycling.</p><small>Field cue: check materials, residue, and local acceptance.</small></article>
+        <article class="principle-card principle-reuse"><span class="plate-number">02 · REUSE</span><div class="plate-shape">↻</div><h3>Extend the useful life.</h3><p>Repairing or passing on useful objects can be a better option than disposal.</p><small>Field cue: check materials, residue, and local acceptance.</small></article>
+        <article class="principle-card principle-compost"><span class="plate-number">03 · COMPOST</span><div class="plate-shape">✿</div><h3>Return organics to soil.</h3><p>Keep food scraps separate when a local compost program accepts them.</p><small>Field cue: check materials, residue, and local acceptance.</small></article>
+      </div>
+    </section>
+
+    <section class="method-section section-wrap" id="how-it-works">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> 04 / Method</p>
+        <h2>A practical AI, not a guess disguised as certainty.</h2>
+        <p>The app uses a pretrained visual recognition model in the browser. It maps only confident object matches to simple, explainable guidance and asks you to verify local rules when uncertain.</p>
+      </div>
+      <div class="method-grid">
+        <article><span>01</span><h3>See</h3><p>A photo supplies visual clues about the item.</p></article>
+        <article><span>02</span><h3>Assess</h3><p>The model proposes a label and confidence level.</p></article>
+        <article><span>03</span><h3>Act</h3><p>Clear next steps put local safety first.</p></article>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="responsible-ai">
+      <div class="responsible-card">
+        <div class="responsible-number">03</div>
+        <div>
+          <p class="eyebrow"><span></span> Responsible AI</p>
+          <h2>A useful nudge,<br>not a final answer.</h2>
+        </div>
+        <div class="responsible-copy"><p>MobileNet recognizes visual objects, not every material, condition, or city-specific rule. A photo of a “bottle” does not tell us whether it is accepted where you live.</p><p>Use the suggestion to ask a better question, then use your local provider’s current guidance to decide.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↻</span><span>SortSmart <b>AI</b></span></a><p>Better habits, one object at a time.</p></div>
+    <div class="impact"><span class="impact-icon" aria-hidden="true">✦</span><strong id="impactCount">0</strong><span>responsible choices recorded<br>on this device</span></div>
+    <p class="footer-note"><a href="#responsible-ai">Responsible AI</a> · <a href="#top">Back to top ↑</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
